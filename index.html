@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clover Meadow · Four Pets</title>
+<link rel="stylesheet" href="room.css">
+<body>
+<canvas id="canvas" aria-label="Tap a pet to focus, drag to move, or tap the meadow to zoom out"></canvas>
+<header>
+<button id="group">All pets</button>
+<div id="meters"></div>
+<button id="toggle" aria-expanded="true" aria-controls="actions">Hide</button>
+</header>
+<div id="names"></div>
+<nav id="actions" aria-label="Pet care">
+<button data-action="feed">🍎 Feed</button>
+<button data-action="shower">🫧 Wash</button>
+<button data-action="play">🎾 Play</button>
+<button data-action="sleep">🌙 Nap</button>
+<button data-action="dress">🎀 Dress</button>
+</nav>
+<script src="game_config.js"></script>
+<script src="engine/hd_canvas.js"></script>
+<script src="engine/pet_art.js"></script>
+<script src="engine/ragdoll_config.js"></script>
+<script src="engine/ragdoll.js"></script>
+<script src="engine/pet_stats.js"></script>
+<script src="art.js"></script>
+<script src="room.js"></script>
+</html>
