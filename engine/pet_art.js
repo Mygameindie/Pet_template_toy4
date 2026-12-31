@@ -33,3 +33,35 @@
   };
 })();
 
+(function () {
+  const FALLBACK_ASPECT = 400 / 450; // matches the old hardcoded ratio
+
+  const base = new Image();
+  // asset_path_fix.js rewrites this to images/base.png.
+  base.src = 'base.png';
+
+  window.PetArt = {
+    base,
+    // Leave one equal-width slot per character and keep the original floor.
+    rowHeight() {
+      return Math.max(32, Math.min(450, innerHeight - 190,
+        innerWidth * 0.94 / (GAME_CONFIG.pets.length * this.aspect())));
+    },
+    // True width:height ratio of the base sprite (falls back until it loads).
+    aspect() {
+      return (base.complete && base.naturalWidth > 0 && base.naturalHeight > 0)
+        ? base.naturalWidth / base.naturalHeight
+        : FALLBACK_ASPECT;
+    },
+    // Width that matches the main screen for a given drawn height.
+    widthForHeight(h) {
+      return h * this.aspect();
+    },
+    // Register a callback to re-sync sizes once the real aspect ratio is known.
+    onReady(cb) {
+      if (typeof cb !== 'function') return;
+      if (base.complete && base.naturalWidth > 0) { cb(); return; }
+      base.addEventListener('load', cb, { once: true });
+    },
+  };
+})();

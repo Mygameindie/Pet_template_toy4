@@ -1,12 +1,40 @@
+// ===========================================================
+// 🎛️ GAME CONFIG — this file is PER-GAME (safe to edit here).
+// The engine/ folder is SHARED between games: never edit it in
+// only one repo — edit it once, then run ./sync_engine.sh
+//
+// pets: one entry per character.
+//   artSuffix : filename suffix for this pet's art.
+//               "" -> base.png, "_2" -> base_2.png, etc.
+//               If a pet's art is missing, the engine falls back
+//               to pet 1's art and applies drawFilter (a CSS
+//               filter tint) so the pet still looks different.
+//   xFrac     : horizontal start position, 0..1 of screen width.
+//   drawFilter: CSS filter used when this pet falls back to
+//               pet 1's art ("none" for no tint).
+//   z         : (optional) stacking order, higher = in front of the others.
+//               Default: later in this list = in front. Here the girl is
+//               in front of the boy.
+//   noParts   : (optional) ragdoll part names this character never has
+//               (e.g. ["chest_L", "chest_R"]); they are not drawn at all.
+//
+// tailFile: (optional) name of the tail picture in images/parts/
+//   (default "back_tail" -> back_tail.png, back_tail_2.png).
+//
+// posesFromHeads: true = there are no whole-body pictures (base.png,
+//   base_sick.png, base_happy.png ...). Every pose is the body built from
+//   images/parts/ plus that pose's head (head_sick.png, head_happy.png ...).
+// ===========================================================
 window.GAME_CONFIG = {
-  saveKey: 'pet_template_toy4_v1',
+  saveKey: "pet_template_toy4_save",
+  posesFromHeads: false,
+  // true = the character you pick comes in front of the other one (z below is
+  // only the starting order). false = z is a fixed stacking order.
   focusToFront: true,
-  layout: { focusScale: 1.38, backgroundScale: 0.8, autoZoom: true },
-  // Optional sprite is a whole-body transparent PNG, feet at bottom center.
   pets: [
-    { name: 'Miso', kind: 'cat', fur: '#ffb95c', accent: '#ca6b31', sprite: '' },
-    { name: 'Pip', kind: 'bunny', fur: '#fff9ed', accent: '#ffa5ac', sprite: '' },
-    { name: 'Boba', kind: 'bear', fur: '#be895f', accent: '#814f40', sprite: '' },
-    { name: 'Kiwi', kind: 'frog', fur: '#a7d96a', accent: '#559857', sprite: '' }
-  ]
+    { artSuffix: "",   xFrac: 0.125, drawFilter: "none", z: 2 },
+    { artSuffix: "_2", xFrac: 0.375, drawFilter: "hue-rotate(140deg) saturate(1.2)", z: 1 },
+    { artSuffix: "_3", xFrac: 0.625, drawFilter: "hue-rotate(245deg)", z: 4 },
+    { artSuffix: "_4", xFrac: 0.875, drawFilter: "hue-rotate(65deg)", z: 3 },
+  ],
 };
